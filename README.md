@@ -15,9 +15,14 @@ Circuit Modifications
 - Reconfigured the oscillator section using a 4093N Schmitt-trigger NAND IC.
 - Replaced the variable potentiometer with fixed 22kΩ and 47nF timing components.
 - Replaced the original transformer-based output stage with an inductor-based boost stage.
-- Added a 33µH inductor, D882 transistor, IRLB3034 MOSFET, and HBR2045 rectifier diode.
 - Used 16V 10,000µF capacitors for input and output filtering.
-- Selected fixed component values for easier assembly.
+  
+Added:
+
+- IRLB3034 is Logic Level Gate: Can turn on properly at low gate drive voltage (around 3.7V–5V), which fits a 3.7V input setup without needing a complex high-voltage gate driver and very Low On-Resistance RDS(on). Keeps conduction losses and heat very low when handling high switching current peaks from the 33uH inductor.
+- Use 33 µH Power Inductor to balanced energy transfer & ripple: At the fixed oscillator frequency set by the 4093N (22kΩ / 47nF), a 33 µH inductance provides a practical balance between fast magnetic charging during the MOSFET on-time and sufficient energy delivery per cycle to sustain a ~6V / 1A output without requiring an oversized core.
+- 2SD882 NPN Transistor for gate drive stage, replacing BD135:
+​Stronger gate drive & fast turn Off, the original BD135 was sufficient for driving a low-power piezo transformer, driving a high capacitance power MOSFET like the IRLB3034 requires higher peak current capability to charge and discharge the gate capacitance (Ciss) quickly. The D882 offers higher continuous/peak collector current ratings (up to 3A continuous / 7A peak), helping sharpen switching transitions and reduce linear region switching losses.  
 
 Perfboard Testing & Results
 
@@ -35,13 +40,5 @@ Thermal Behavior
 - The diode did not show the same heating issue during the 12V light bulb test.
 
 PCB Design & Next Steps
-
-- Designed wider and shorter traces for high-current paths to help reduce voltage drop and unwanted inductance.
-- Separated the CD4093N control section from the power switching section to reduce possible electrical noise.
-- Planned additional copper area around the HBR2045 diode for better heat dissipation.
-- Planned further checks on the D882 driver and MOSFET gate connections.
-- Future work includes PCB fabrication, temperature measurements, and further testing with different loads.
-
-Project Status
 
 The circuit was physically tested on perfboard, and the PCB layout was prepared for future fabrication. The target output of 16V has not yet been achieved under load. Further improvements are needed to improve output performance and stability.
