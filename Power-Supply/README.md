@@ -9,4 +9,4 @@ Description:
 This project involves building an adjustable linear power supply using the LM723 voltage regulator IC and an external TR3035 power transistor.
 The design provides adjustable DC output voltage for powering electronic circuits and supporting electronics experimentation.
 Documentation:
-Original schematic and PCB layout files are no longer available. Available photographs of the physical project are provided as visual documentation.
+Original schematic and PCB layout files are accidentally removed 
