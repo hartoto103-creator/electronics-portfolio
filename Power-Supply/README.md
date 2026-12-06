@@ -6,7 +6,7 @@ Regulation type: Linear
 Voltage regulator IC: LM723
 External power transistor: 2N3035
 Description:
-This project involves building an adjustable linear power supply using the LM723 voltage regulator IC and an external TR3035 power transistor.
+This project involves building an adjustable linear power supply using the LM723 voltage regulator IC and an external 2N3035 power transistor.
 The design provides adjustable DC output voltage for powering electronic circuits and supporting electronics experimentation.
 Documentation:
 Original schematic and PCB layout files are accidentally removed 
